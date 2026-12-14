@@ -1,0 +1,7 @@
+# CI standard (Michael-A-Fry/ci README "Tiers"; homelab ADR 0240). tier: script | service | product
+tier: script
+# Time-boxed opt-outs: check id, reason, expiry <= 1 year ahead; after expiry the check fails again.
+exceptions:
+  - check: license
+    reason: "public coursework kept for show; which licence (if any) is Michael's call on what others see, at the retire review (homelab docs/framework/portfolio.md)"
+    expires: 2027-06-14

@@ -1,0 +1,20 @@
+# CI = the central standard (Michael-A-Fry/ci, homelab ADR 0240): this file only calls it. Tier in .github/ci-standard.yaml.
+# Runners: GitHub-hosted ubuntu-latest (CI never runs on ai, homelab ADR 0240).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1" # weekly: new CVEs in unchanged dependencies
+permissions: {}
+jobs:
+  check:
+    uses: Michael-A-Fry/ci/.github/workflows/check.yml@v1
+    permissions:
+      contents: read
+  security:
+    uses: Michael-A-Fry/ci/.github/workflows/security.yml@v1
+    permissions:
+      contents: read
+      security-events: write
